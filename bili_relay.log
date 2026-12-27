@@ -1,0 +1,48 @@
+2026-12-28 04:08:15 INFO 服务启动: http://127.0.0.1:7899
+2026-12-28 04:09:03 INFO REQ[test] area=hk node=🇭🇰 香港节点 GET /__test -> 200 305ms
+2026-12-28 04:09:04 INFO REQ[test] area=default node=🇹🇼 台湾节点 GET /__test -> 200 736ms
+2026-12-28 04:09:56 INFO 服务启动: http://127.0.0.1:7899
+2026-12-28 04:10:59 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 564ms
+2026-12-28 04:11:14 INFO REQ[api] area=tw node=🇹🇼 台湾节点 GET /pgc/player/web/playurl -> 200 814ms
+2026-12-28 04:11:15 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 577ms
+2026-12-28 04:11:16 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 534ms
+2026-12-28 04:11:16 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 599ms
+2026-12-28 04:11:43 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 633ms
+2026-12-28 04:11:44 INFO REQ[api] area=tw node=🇹🇼 台湾节点 GET /pgc/player/web/playurl -> 200 715ms
+2026-12-28 04:11:45 INFO REQ[api] area=default node=🇹🇼 台湾节点 GET /pgc/player/web/playurl -> 200 844ms
+2026-12-28 04:12:00 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 482ms
+2026-12-28 04:13:06 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 600ms
+2026-12-28 04:13:06 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 603ms
+2026-12-28 04:13:07 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 614ms
+2026-12-28 04:14:34 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 597ms
+2026-12-28 04:18:26 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 655ms
+2026-12-28 04:18:31 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 486ms
+2026-12-28 04:18:39 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 627ms
+2026-12-28 04:18:46 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 461ms
+2026-12-28 04:18:49 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 451ms
+2026-12-28 04:18:57 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 606ms
+2026-12-28 04:19:01 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 631ms
+2026-12-28 04:21:15 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 602ms
+2026-12-28 04:21:30 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 619ms
+2026-12-28 04:22:02 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 438ms
+2026-12-28 04:23:49 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 610ms
+2026-12-28 04:23:55 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 446ms
+2026-12-28 04:24:06 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 483ms
+2026-12-28 04:25:01 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 424ms
+2026-12-28 04:27:52 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 600ms
+2026-12-28 04:28:10 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 630ms
+2026-12-28 04:28:14 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 625ms
+2026-12-28 04:29:14 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 607ms
+2026-12-28 04:29:19 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 470ms
+2026-12-28 04:29:26 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 600ms
+2026-12-28 04:29:44 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 462ms
+2026-12-28 04:30:06 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 601ms
+2026-12-28 04:33:21 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 653ms
+2026-12-28 04:33:21 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 644ms
+2026-12-28 04:34:26 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 608ms
+2026-12-28 04:34:38 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 597ms
+2026-12-28 04:34:49 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 459ms
+2026-12-28 04:43:00 INFO 服务启动: http://127.0.0.1:7899
+2026-12-28 04:43:03 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 701ms
+2026-12-28 04:43:10 INFO REQ[api] area=hk node=🇭🇰 香港节点 GET /pgc/player/web/playurl -> 200 773ms
+2026-12-28 04:43:23 INFO 收到退出信号，正在关闭

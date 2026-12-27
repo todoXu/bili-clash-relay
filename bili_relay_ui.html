@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiliClashRelay</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f5f7fb; --card:#ffffff; --text:#172033; --muted:#667085; --line:#e4e9f2; --ok:#127a4a; --warn:#b54708; --err:#b42318; --accent:#2f6fed; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1420; --card:#151e2e; --text:#e8eefc; --muted:#95a3bb; --line:#26334a; --ok:#49d18b; --warn:#f5b04d; --err:#ff7b72; --accent:#7aa7ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 14px/1.55 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 48px; }
+  header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+  h1 { font-size: 24px; margin:0 0 4px; letter-spacing:.2px; }
+  .sub { color:var(--muted); margin:0; }
+  .badge { display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--ok); font-weight:600; }
+  .dot { width:8px; height:8px; border-radius:50%; background:currentColor; box-shadow:0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap:14px; margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  .card h2 { font-size:13px; color:var(--muted); font-weight:600; margin:0 0 9px; letter-spacing:.3px; }
+  .big { font-size:20px; font-weight:700; word-break:break-all; }
+  .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size:12.5px; word-break:break-all; }
+  .muted { color:var(--muted); }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .err { color:var(--err); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .tests { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  button { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:9px; padding:7px 12px; cursor:pointer; font:inherit; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  .result { margin-top:12px; padding:11px 13px; border-radius:9px; background:var(--bg); border:1px dashed var(--line); min-height: 43px; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12.5px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  td.path { font-family: ui-monospace, Consolas, monospace; word-break:break-all; }
+  .hint { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-top:16px; color:var(--muted); }
+  .hint code { font-family: ui-monospace, Consolas, monospace; background:var(--bg); padding:1px 5px; border-radius:5px; }
+  footer { color:var(--muted); font-size:12px; margin-top:20px; }
+  @media (max-width: 700px) { .hide-sm { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>BiliClashRelay</h1>
+      <p class="sub">本地 B 站 API 中继 · 仅监听本机 · 通过路由器 Clash 出口</p>
+    </div>
+    <div id="statusBadge" class="badge"><span class="dot"></span><span id="statusText">连接中…</span></div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>监听地址（填进用户脚本）</h2>
+      <div class="big mono" id="listen">-</div>
+      <div class="muted" style="margin-top:6px">只允许 B 站页面跨域访问</div>
+    </div>
+    <div class="card">
+      <h2>Clash 专用策略组</h2>
+      <div class="big" id="groupName">-</div>
+      <div style="margin-top:6px">当前节点：<span id="groupNow" class="mono">-</span></div>
+    </div>
+    <div class="card">
+      <h2>出口代理</h2>
+      <div class="mono" id="proxyUrl">-</div>
+      <div class="muted" style="margin-top:6px">路由器 Clash 的 listener</div>
+    </div>
+    <div class="card">
+      <h2>自动切换策略组节点</h2>
+      <div class="big" id="autoNode">-</div>
+      <div class="muted" style="margin-top:6px">请求类型：<span id="restoreFlag">-</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h2 style="margin-bottom:3px">出口地区测试</h2>
+        <div class="muted">会临时切换专用策略组，测试后恢复原选择</div>
+      </div>
+      <div class="tests">
+        <button data-area="default">默认</button>
+        <button data-area="hk">香港</button>
+        <button data-area="tw">台湾</button>
+        <button data-area="sg">新加坡</button>
+        <button data-area="cn">大陆</button>
+      </div>
+    </div>
+    <div id="testResult" class="result muted">点击上面的按钮测试出口地区，正常应返回 TW / HK / SG / CN。</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>最近请求</h2>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>时间</th><th>地区</th><th>目标节点</th><th>状态</th><th>耗时</th><th>路径</th></tr></thead>
+        <tbody id="records"><tr><td colspan="6" class="muted">暂无请求</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="hint">
+    <div>用户脚本设置中的自定义服务器默认值已指向 <code id="hintUrl">http://127.0.0.1:7899</code>。如果浏览器已有旧设置，请打开脚本设置，把“自定义服务器”以及台湾/香港/大陆/泰国四个地址都填成这个地址。</div>
+    <div style="margin-top:8px">如果第一次打开受限番剧时 Chrome 询问是否允许访问本地网络，请选择允许。中继不修改原 <code>📺 Bilibili</code> 策略组，只操作专用组的节点。</div>
+    <div id="configLine" style="margin-top:8px"></div>
+  </div>
+
+  <footer>BiliClashRelay · 关闭本页不影响中继运行 · 关闭中继请用启动器的停止选项</footer>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  let running = true;
+
+  function setBadge(ok, text) {
+    const badge = $('statusBadge');
+    badge.className = 'badge ' + (ok ? 'ok' : 'err');
+    $('statusText').textContent = text;
+  }
+
+  function renderStatus(data) {
+    running = true;
+    setBadge(true, '运行中 · PID ' + data.pid);
+    $('listen').textContent = 'http://' + data.listen;
+    $('proxyUrl').textContent = data.proxy || '(未配置，直连)';
+    const clash = data.clash || {};
+    $('groupName').textContent = clash.group || '-';
+    const current = clash.current;
+    if (current) {
+      $('groupNow').textContent = current.now || '-';
+    } else if (clash.error) {
+      $('groupNow').textContent = '读取失败';
+      $('groupNow').title = clash.error;
+    } else {
+      $('groupNow').textContent = '未启用自动切组';
+    }
+    $('autoNode').textContent = clash.auto_select_node ? '已开启' : '已关闭';
+    $('restoreFlag').textContent = clash.restore_selection ? '测试后恢复' : '测试后保留';
+    $('hintUrl').textContent = 'http://' + data.listen;
+    $('configLine').textContent = '配置文件：' + data.config_path;
+    const rows = (data.requests || []).slice().reverse().map((r) => (
+      '<tr>' +
+      '<td>' + esc(r.time) + '</td>' +
+      '<td>' + esc(r.area) + '</td>' +
+      '<td class="mono">' + esc(r.target || '-') + '</td>' +
+      '<td>' + esc(r.status) + (r.error ? ' <span class="warn" title="' + esc(r.error) + '">!</span>' : '') + '</td>' +
+      '<td>' + esc(r.ms) + ' ms</td>' +
+      '<td class="path">' + esc(r.path) + '</td>' +
+      '</tr>'
+    )).join('');
+    $('records').innerHTML = rows || '<tr><td colspan="6" class="muted">暂无请求</td></tr>';
+  }
+
+  async function refresh() {
+    try {
+      const response = await fetch('/__status', { cache: 'no-store' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      renderStatus(await response.json());
+    } catch (error) {
+      running = false;
+      setBadge(false, '无法连接');
+      $('listen').textContent = '无法连接中继';
+    }
+  }
+
+  async function testArea(area, button) {
+    const result = $('testResult');
+    const original = button.textContent;
+    button.disabled = true;
+    result.className = 'result';
+    result.textContent = '测试 ' + area + ' 中…';
+    try {
+      const response = await fetch('/__test?area=' + encodeURIComponent(area), { cache: 'no-store' });
+      const data = await response.json();
+      if (data.ok) {
+        const cls = data.ip_region ? 'ok' : 'warn';
+        result.innerHTML = '<span class="' + cls + '"><b>' + esc(area) + ' → ' + esc(data.ip_region || '未知地区') + '</b></span>' +
+          ' · 目标节点 ' + esc(data.target || '-') +
+          ' · 上游 HTTP ' + esc(data.upstream_status) +
+          ' · ' + esc(data.ms) + ' ms';
+      } else {
+        result.innerHTML = '<span class="err"><b>测试失败</b></span> · ' + esc(data.error || 'unknown error');
+      }
+    } catch (error) {
+      result.innerHTML = '<span class="err"><b>请求失败</b></span> · ' + esc(error.message || error);
+    } finally {
+      button.disabled = false;
+      button.textContent = original;
+      refresh();
+    }
+  }
+
+  document.querySelectorAll('[data-area]').forEach((button) => {
+    button.addEventListener('click', () => testArea(button.getAttribute('data-area'), button));
+  });
+
+  refresh();
+  setInterval(refresh, 3000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "listen": {
+    "host": "127.0.0.1",
+    "port": 7899
+  },
+  "upstream_base": "https://api.bilibili.com",
+  "proxy": {
+    "url": "http://192.168.50.1:23459",
+    "timeout_sec": 30
+  },
+  "clash": {
+    "api": "http://192.168.50.1:9990",
+    "secret": "clash",
+    "group": "📺 Bilibili API Unlock",
+    "auto_select_node": true,
+    "restore_selection": true,
+    "protected_groups": [
+      "📺 Bilibili"
+    ],
+    "nodes": {
+      "default": "🇹🇼 台湾节点",
+      "tw": "🇹🇼 台湾节点",
+      "hk": "🇭🇰 香港节点",
+      "sg": "🇸🇬 新加坡节点",
+      "th": "🇸🇬 新加坡节点",
+      "cn": "DIRECT"
+    }
+  },
+  "verify_upstream_tls": true,
+  "log_level": "INFO"
+}
