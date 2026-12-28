@@ -67,16 +67,15 @@ DEFAULT_CONFIG = {
     "clash": {
         "api": "http://192.168.50.1:9990",
         "secret": "clash",
-        "group": "📺 Bilibili API Unlock",
+        "group": "Bilibili API Unlock",
         "auto_select_node": True,
         "restore_selection": True,
-        "protected_groups": ["📺 Bilibili"],
+        "protected_groups": ["Bilibili"],
         "nodes": {
-            "default": "🇹🇼 台湾节点",
-            "tw": "🇹🇼 台湾节点",
-            "hk": "🇭🇰 香港节点",
-            "sg": "🇸🇬 新加坡节点",
-            "th": "🇸🇬 新加坡节点",
+            "default": "台湾节点",
+            "tw": "台湾节点",
+            "hk": "香港节点",
+            "sea": "东南亚节点",
             "cn": "DIRECT",
         },
     },
@@ -84,7 +83,7 @@ DEFAULT_CONFIG = {
     "log_level": "INFO",
 }
 
-AREA_ALIASES = {"hk", "tw", "cn", "th", "sg", "default"}
+AREA_ALIASES = {"hk", "tw", "cn", "sea", "default"}
 
 logger = logging.getLogger("bili_relay")
 
@@ -191,12 +190,12 @@ def detect_area(path, query):
             return area
     lower_path = (path or "").lower()
     if lower_path.startswith("/intl/"):
-        return "th"
+        return "sea"
     locale = (query.get("s_locale") or [""])[0].lower()
     if "zh_sg" in locale or "zh_th" in locale:
-        return "th"
+        return "sea"
     if (query.get("mobi_app") or [""])[0] == "bstar_a":
-        return "th"
+        return "sea"
     return "default"
 
 

@@ -81,11 +81,11 @@
         <button data-area="default">默认</button>
         <button data-area="hk">香港</button>
         <button data-area="tw">台湾</button>
-        <button data-area="sg">新加坡</button>
+        <button data-area="sea">东南亚</button>
         <button data-area="cn">大陆</button>
       </div>
     </div>
-    <div id="testResult" class="result muted">点击上面的按钮测试出口地区，正常应返回 TW / HK / SG / CN。</div>
+    <div id="testResult" class="result muted">点击上面的按钮测试出口地区，正常应返回 TW / HK / SEA / CN。</div>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -99,8 +99,8 @@
   </div>
 
   <div class="hint">
-    <div>用户脚本设置中的自定义服务器默认值已指向 <code id="hintUrl">http://127.0.0.1:7899</code>。如果浏览器已有旧设置，请打开脚本设置，把“自定义服务器”以及台湾/香港/大陆/泰国四个地址都填成这个地址。</div>
-    <div style="margin-top:8px">如果第一次打开受限番剧时 Chrome 询问是否允许访问本地网络，请选择允许。中继不修改原 <code>📺 Bilibili</code> 策略组，只操作专用组的节点。</div>
+    <div>用户脚本顶部的 <code>RELAY</code> 默认是 <code id="hintUrl">http://127.0.0.1:7899</code>；中继换端口时同步修改。</div>
+    <div style="margin-top:8px">第一次打开受限番剧时 Chrome 会询问本地网络访问，请选择允许。中继操作 <code>Bilibili API Unlock</code>，原有 <code>Bilibili</code> 策略组照常使用。</div>
     <div id="configLine" style="margin-top:8px"></div>
   </div>
 

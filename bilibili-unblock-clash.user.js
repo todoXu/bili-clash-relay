@@ -50,6 +50,32 @@
 
   installAreaLimitStyle();
 
+  // Only lift the fixed heights so every native language entry is visible.
+  const SUBTITLE_MENU_STYLE_ID = "bili-clash-relay-subtitle-menu";
+
+  function installSubtitleMenuStyle() {
+    if (document.getElementById(SUBTITLE_MENU_STYLE_ID)) return;
+    const style = document.createElement("style");
+    style.id = SUBTITLE_MENU_STYLE_ID;
+    style.textContent = `
+      .bpx-player-ctrl-subtitle-menu .bui-panel-wrap,
+      .bpx-player-ctrl-subtitle-menu .bui-panel-item,
+      .bpx-player-ctrl-subtitle-menu .bui-area,
+      .bpx-player-ctrl-subtitle-major-content {
+        height: auto !important;
+        max-height: none !important;
+      }
+    `;
+    const parent = document.head || document.documentElement;
+    if (!parent) {
+      document.addEventListener("DOMContentLoaded", installSubtitleMenuStyle, { once: true });
+      return;
+    }
+    parent.appendChild(style);
+  }
+
+  installSubtitleMenuStyle();
+
   const RELAY = "http://127.0.0.1:7899";
   const PLAYURL_PATHS = new Set([
     "/pgc/player/web/playurl",
@@ -80,17 +106,37 @@
     const title = document.title || "";
     if (/(僅|仅)限?港澳(臺|台)?/.test(title)) return "hk";
     if (/(僅|仅)限?(臺|台)(灣|湾)/.test(title)) return "tw";
-    if (/(僅|仅)限.*(東|东)南(亞|亚)|泰國|泰国/.test(title)) return "th";
+    if (/(僅|仅)限.*((東|东)南(亞|亚)|泰國|泰国|新加坡|馬來西亞|马来西亚)|泰國|泰国/.test(title)) return "sea";
     return "";
+  }
+
+  const REMEMBERED_AREA_KEY = "bili-clash-relay-area";
+  let rememberedAreaFallback = null;
+
+  function rememberedArea() {
+    try {
+      const stored = localStorage.getItem(REMEMBERED_AREA_KEY);
+      if (stored !== null) return stored;
+    } catch (_) {}
+    return rememberedAreaFallback;
+  }
+
+  function rememberArea(area) {
+    rememberedAreaFallback = area;
+    try {
+      localStorage.setItem(REMEMBERED_AREA_KEY, area);
+    } catch (_) {}
   }
 
   function candidateAreas() {
     const areas = [];
     const add = (area) => { if (!areas.includes(area)) areas.push(area); };
+    const remembered = rememberedArea();
+    if (remembered !== null) add(remembered);
     add(hintedArea());
     add("");
     add("cn");
-    add("th");
+    add("sea");
     add("hk");
     add("tw");
     return areas;
@@ -207,7 +253,10 @@
         continue;
       }
       const info = playableInfo(json);
-      if (info) return info;
+      if (info) {
+        rememberArea(area);
+        return info;
+      }
     }
     return null;
   }
@@ -295,16 +344,16 @@
       .finally(() => { handlingSsr = false; });
   }
 
-  // The new bangumi page uses client-side episode navigation while its play
-  // address is SSR data. Force a full page load for episode changes so the
-  // new episode gets processed by the SSR hook above.
+  // The new bangumi page uses client-side episode/season navigation while its
+  // play address is SSR data. Force a full page load for episode and season
+  // changes so the new page gets processed by the SSR hook above.
   function forceEpisodeFullNavigation() {
     function resolveEpisode(url) {
       if (!url) return null;
       try {
         const resolved = new URL(String(url), location.href);
         if (resolved.origin !== location.origin) return null;
-        if (!/^\/bangumi\/play\/ep\d+/.test(resolved.pathname)) return null;
+        if (!/^\/bangumi\/play\/(?:ep|ss)\d+/.test(resolved.pathname)) return null;
         if (resolved.pathname === location.pathname) return null;
         return resolved;
       } catch (_) {
@@ -315,7 +364,7 @@
     document.addEventListener("click", (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = event.target && event.target.closest
-        ? event.target.closest("a[href*='/bangumi/play/ep']")
+          ? event.target.closest("a[href*='/bangumi/play/ep'], a[href*='/bangumi/play/ss']")
         : null;
       if (!anchor || !anchor.href || anchor.target) return;
       const target = resolveEpisode(anchor.href);
@@ -351,5 +400,20 @@
 
   forceEpisodeFullNavigation();
 
-  setInterval(fixSsrPlayInfo, 800);
+  function restoreCommentSection() {
+    const module = document.querySelector("#comment-module");
+    if (!module) return;
+    const component = module.querySelector("bili-comments[data-params]");
+    if (!component) return;
+    const params = (component.getAttribute("data-params") || "").split(",");
+    if (params.length !== 2 || params.every((value) => /^[1-9]\d*$/.test(value)) === false) return;
+    if (module.style.getPropertyValue("display") === "none") {
+      module.style.removeProperty("display");
+    }
+  }
+
+  setInterval(() => {
+    fixSsrPlayInfo();
+    restoreCommentSection();
+  }, 800);
 })();
