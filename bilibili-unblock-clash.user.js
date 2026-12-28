@@ -50,7 +50,8 @@
 
   installAreaLimitStyle();
 
-  // Only lift the fixed heights so every native language entry is visible.
+  // Lift the fixed list height only on multi-language menus. Single-track
+  // menus keep their native layout.
   const SUBTITLE_MENU_STYLE_ID = "bili-clash-relay-subtitle-menu";
 
   function installSubtitleMenuStyle() {
@@ -58,10 +59,10 @@
     const style = document.createElement("style");
     style.id = SUBTITLE_MENU_STYLE_ID;
     style.textContent = `
-      .bpx-player-ctrl-subtitle-menu .bui-panel-wrap,
-      .bpx-player-ctrl-subtitle-menu .bui-panel-item,
-      .bpx-player-ctrl-subtitle-menu .bui-area,
-      .bpx-player-ctrl-subtitle-major-content {
+      .bpx-player-ctrl-subtitle-menu:has(.bpx-player-ctrl-subtitle-language-item + .bpx-player-ctrl-subtitle-language-item) .bui-panel-wrap,
+      .bpx-player-ctrl-subtitle-menu:has(.bpx-player-ctrl-subtitle-language-item + .bpx-player-ctrl-subtitle-language-item) .bui-panel-item,
+      .bpx-player-ctrl-subtitle-menu:has(.bpx-player-ctrl-subtitle-language-item + .bpx-player-ctrl-subtitle-language-item) .bui-area,
+      .bpx-player-ctrl-subtitle-menu:has(.bpx-player-ctrl-subtitle-language-item + .bpx-player-ctrl-subtitle-language-item) .bpx-player-ctrl-subtitle-major-content {
         height: auto !important;
         max-height: none !important;
       }
